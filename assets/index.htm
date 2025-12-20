@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      /* .img-container {
+            position: relative;
+            width: 100px;
+            height: 200px;
+            border: 1px solid red;
+        }
+        img {
+            width: 100%;
+            position: absolute;
+            height: 100%;
+            top: 0%;
+            bottom: 0%;
+            cursor: pointer;
+        } */
+      /* #box {
+        width: 100px;
+        height: 100px;
+        background-color: dodgerblue;
+        opacity: 0; /* Start hidden */
+      /* transform: translateY(20px); /* Start slightly lower */
+      /* transition: opacity 0.5s ease-out, transform 0.5s ease-out; Define transition
+      } */
+
+      /* The class we'll add with JS */
+      /* #box.show {
+        opacity: 1; /* End visible */
+      /* transform: translateY(0); /* End at original position */
+      #spinner {
+        width: 100px;
+        height: 100px;
+        background-color: crimson;
+      }
+      #ball {
+        width: 50px;
+        height: 50px;
+        background-color: gold;
+        border-radius: 50%;
+        position: absolute;
+        left: 0;
+        top: 100px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- <div class="img-container"> 
+        <img src="./images/solution/sol-blue.png" alt="">
+    </div> -->
+    <!-- <button id="animateBtn">Animate Me</button>
+    <div id="box"></div> -->
+    <button id="spinBtn">Spin Me</button>
+    <div id="spinner"></div>
+
+    <div id="ball"></div>
+    <script>
+      const ball = document.getElementById("ball");
+      let position = 0; // Starting position
+      let direction = 1; // 1 for right, -1 for left
+
+      function animateLoop() {
+        // Update position
+        position += 2 * direction;  // Move the ball 2px in the current direction
+        ball.style.left = position + "px";
+
+        // Change direction if it hits the edge of the screen
+        if (position > window.innerWidth - 50 || position < 0) {
+          direction *= -1; // Flip direction
+        }
+
+        // Request the next frame
+        requestAnimationFrame(animateLoop);
+      }
+
+      // Start the animation
+      animateLoop();
+    </script>
+  </body>
+</html>
